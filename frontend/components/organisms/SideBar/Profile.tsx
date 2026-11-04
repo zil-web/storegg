@@ -15,6 +15,7 @@ export default function Profile() {
       const jwtToken = atob(token);
       const payload: JWTPayloadTypes = jwtDecode(jwtToken);
       const userFromPayload: UserTypes = payload.player;
+      userFromPayload.avatar = `${process.env.NEXT_PUBLIC_IMG}/${userFromPayload.avatar}`;
       setUser(userFromPayload);
     }
   }, []);
