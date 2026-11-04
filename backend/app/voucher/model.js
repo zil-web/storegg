@@ -16,6 +16,7 @@ let voucherSchema = mongoose.Schema({
   thumbnial: {
     type: String
   },
+  thumbnail: { type: String },
 
   category: {
     type: mongoose.Schema.Types.ObjectId,

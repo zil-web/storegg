@@ -37,7 +37,8 @@ module.exports = {
         return res.status(404).json({ message: "voucher game tidak ditemukan.!" })
       }
 
-      res.status(200).json({ data: voucher })
+           // res.status(200).json({ data: voucher })
+      return res.status(200).json({ data: { detail: voucher, payment: await Payment.find({ status: 'Y' }).populate('banks') } })
 
     } catch (err) {
 
@@ -61,8 +62,7 @@ module.exports = {
       const { accountUser, name, nominal, voucher, payment, bank } = req.body
 
       const res_voucher = await Voucher.findOne({ _id: voucher })
-        .select('name caegory _id thumbnail user')
-        .populate('category')
+        .select('name caegory category _id thumbnail user')        .populate('category')
         .populate('user')
 
       if (!res_voucher) return res.status(404).json({ message: 'voucher game tidak ditemukan.' })
@@ -193,7 +193,7 @@ module.exports = {
         {
           $group: {
             _id: '$category',
-            valeu: { $sum: '$value' }
+            value: { $sum: '$value' }
           }
         }
       ])
